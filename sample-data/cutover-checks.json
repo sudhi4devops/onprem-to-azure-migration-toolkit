@@ -1,0 +1,12 @@
+{
+  "dns": [
+    { "name": "portal.example.com", "expected_ip": "20.21.22.23" }
+  ],
+  "ports": [
+    { "host": "10.50.2.21", "port": 8080 },
+    { "host": "sqlmi-prod.abc123.database.windows.net", "port": 1433 }
+  ],
+  "http": [
+    { "url": "https://portal.example.com/health", "status": 200 }
+  ]
+}

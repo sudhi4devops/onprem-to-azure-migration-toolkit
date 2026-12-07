@@ -1,0 +1,34 @@
+{
+  "hostname": "pg01.corp.example.com",
+  "collected_at": "2026-11-30T08:00:00+00:00",
+  "platform": "linux",
+  "os": "CentOS Linux",
+  "os_version": "7",
+  "ip_addresses": [
+    "10.10.4.51"
+  ],
+  "cpu_cores": 4,
+  "cpu_utilisation_pct": 22,
+  "memory_gb": 16,
+  "disks": [
+    {
+      "mount": "/",
+      "size_gb": 50,
+      "used_gb": 30
+    },
+    {
+      "mount": "/var/lib/pgsql",
+      "size_gb": 400,
+      "used_gb": 240
+    }
+  ],
+  "listening_ports": [
+    22,
+    5432
+  ],
+  "dependencies": [],
+  "workloads": [
+    "postgresql"
+  ],
+  "environment": "prod"
+}

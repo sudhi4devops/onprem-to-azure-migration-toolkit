@@ -1,0 +1,14 @@
+sku,family,vcpu,memory_gb,usd_per_hour,notes
+Standard_B2s,burstable,2,4,0.0416,dev/test and low-utilisation servers
+Standard_B2ms,burstable,2,8,0.0832,dev/test and low-utilisation servers
+Standard_D2s_v5,general,2,8,0.096,general purpose
+Standard_D4s_v5,general,4,16,0.192,general purpose
+Standard_D8s_v5,general,8,32,0.384,general purpose
+Standard_D16s_v5,general,16,64,0.768,general purpose
+Standard_E2s_v5,memory,2,16,0.126,memory optimised (databases)
+Standard_E4s_v5,memory,4,32,0.252,memory optimised (databases)
+Standard_E8s_v5,memory,8,64,0.504,memory optimised (databases)
+Standard_E16s_v5,memory,16,128,1.008,memory optimised (databases)
+Standard_E8-4s_v5,memory-constrained,4,64,0.504,constrained vCPU for per-core licensed databases (Oracle)
+Standard_F4s_v2,compute,4,8,0.169,compute optimised
+Standard_F8s_v2,compute,8,16,0.338,compute optimised

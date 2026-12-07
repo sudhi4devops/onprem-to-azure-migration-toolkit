@@ -1,0 +1,26 @@
+{
+  "hostname": "jump01.corp.example.com",
+  "collected_at": "2026-11-30T08:00:00+00:00",
+  "platform": "linux",
+  "os": "Red Hat Enterprise Linux",
+  "os_version": "8.6",
+  "ip_addresses": [
+    "10.10.5.71"
+  ],
+  "cpu_cores": 2,
+  "cpu_utilisation_pct": 1,
+  "memory_gb": 4,
+  "disks": [
+    {
+      "mount": "/",
+      "size_gb": 40,
+      "used_gb": 24
+    }
+  ],
+  "listening_ports": [
+    22
+  ],
+  "dependencies": [],
+  "workloads": [],
+  "environment": "prod"
+}

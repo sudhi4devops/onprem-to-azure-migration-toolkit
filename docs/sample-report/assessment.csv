@@ -1,0 +1,12 @@
+wave,hostname,os,workloads,strategy,target,vm_sku,vcpu,memory_gb,disks,est_monthly_usd,risks
+1,devbox01.corp.example.com,Ubuntu 22.04,nginx,Rehost,Azure VM (Azure Migrate server migration),Standard_D4s_v5,4,16.0,/:P15,178.18,
+2,files01.corp.example.com,Microsoft Windows Server 2012 R2 Standard 6.3.9600,,Replatform,Azure Files + Azure File Sync,Standard_D4s_v5,4,16.0,C::P10 F::P40,418.92,Microsoft Windows Server 2012 R2 Standard 6.3.9600 is end of life: upgrade during migration or buy ESU | Map NTFS permissions to Entra ID / AD DS identity-based access before cutover
+3,jump01.corp.example.com,Red Hat Enterprise Linux 8.6,,Retire (review),Decommission,Standard_D2s_v5,2,8.0,/:P6,0,
+4,hr-app01.corp.example.com,Red Hat Enterprise Linux 9.4,nginx,Rehost,Azure VM (Azure Migrate server migration),Standard_D2s_v5,2,8.0,/:P6,80.29,
+4,pg01.corp.example.com,CentOS Linux 7,postgresql,Replatform,Azure Database for PostgreSQL – Flexible Server,Standard_E2s_v5,2,16.0,/:P6 /var/lib/pgsql:P20,175.41,CentOS Linux 7 is end of life: upgrade during migration or buy ESU
+5,app01.corp.example.com,Red Hat Enterprise Linux 8.10,java,Rehost,Azure VM (Azure Migrate server migration),Standard_D8s_v5,8,32.0,/:P6 /opt:P15,328.55,
+5,app02.corp.example.com,Red Hat Enterprise Linux 8.10,java,Rehost,Azure VM (Azure Migrate server migration),Standard_D8s_v5,8,32.0,/:P6 /opt:P15,328.55,
+5,ora01.corp.example.com,Oracle Linux Server 7.9,oracle,Rehost,Azure VM (constrained-vCPU E-series) or Oracle Database@Azure,Standard_E8-4s_v5,4,64.0,/:P6 /u01:P30,513.3,Oracle Linux Server 7.9 is end of life: upgrade during migration or buy ESU | Check Oracle licensing terms for Azure (2 vCPU = 1 processor licence)
+5,sql01.corp.example.com,Microsoft Windows Server 2019 Datacenter 10.0.17763,sqlserver,Replatform,Azure SQL Managed Instance,Standard_E16s_v5,16,128.0,C::P10 E::P30 L::P15,928.74,Run Azure Data Migration Assistant to confirm feature compatibility
+5,web01.corp.example.com,Microsoft Windows Server 2016 Standard 10.0.14393,iis,Replatform,Azure App Service (Windows),Standard_D4s_v5,4,16.0,C::P10 D::P15,197.89,"Check for GAC dependencies, COM components and local file writes before moving to PaaS"
+5,web02.corp.example.com,Microsoft Windows Server 2016 Standard 10.0.14393,iis,Replatform,Azure App Service (Windows),Standard_D4s_v5,4,16.0,C::P10 D::P15,197.89,"Check for GAC dependencies, COM components and local file writes before moving to PaaS"

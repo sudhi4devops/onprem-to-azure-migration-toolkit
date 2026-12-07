@@ -1,0 +1,38 @@
+{
+  "hostname": "app01.corp.example.com",
+  "collected_at": "2026-11-30T08:00:00+00:00",
+  "platform": "linux",
+  "os": "Red Hat Enterprise Linux",
+  "os_version": "8.10",
+  "ip_addresses": [
+    "10.10.2.21"
+  ],
+  "cpu_cores": 8,
+  "cpu_utilisation_pct": 55,
+  "memory_gb": 32,
+  "disks": [
+    {
+      "mount": "/",
+      "size_gb": 50,
+      "used_gb": 30
+    },
+    {
+      "mount": "/opt",
+      "size_gb": 200,
+      "used_gb": 120
+    }
+  ],
+  "listening_ports": [
+    22,
+    8080,
+    9100
+  ],
+  "dependencies": [
+    "10.10.3.31:1433",
+    "10.10.3.41:1521"
+  ],
+  "workloads": [
+    "java"
+  ],
+  "environment": "prod"
+}
