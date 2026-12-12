@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure migration assessment</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 2rem auto; max-width: 72rem;
+       padding: 0 1rem; color: #1f2328; line-height: 1.45; }
+h1 { margin-bottom: .25rem; }
+.summary { font-size: 1.05rem; }
+.note { color: #57606a; border-left: 3px solid #d0d7de; padding-left: .75rem; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; }
+th, td { border: 1px solid #d0d7de; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.retire td { color: #57606a; }
+</style>
+</head>
+<body>
+<h1>Azure migration assessment</h1>
+<p class="summary"><strong>Servers assessed:</strong> 11 · <strong>Waves:</strong> 5 · <strong>Estimated run cost (IaaS sizing):</strong> $3,347.72/month</p>
+<p class="note">Prices are sample figures from <code>data/azure_vm_skus.csv</code>; refresh them for your region.</p>
+<h2>Strategy mix</h2>
+<table>
+<thead><tr><th>Strategy</th><th>Servers</th></tr></thead>
+<tbody>
+<tr><td>Rehost</td><td class="num">5</td></tr>
+<tr><td>Replatform</td><td class="num">5</td></tr>
+<tr><td>Retire (review)</td><td class="num">1</td></tr>
+</tbody>
+</table>
+<h2 id="wave-1">Wave 1</h2>
+<table>
+<thead><tr><th>Server</th><th>Workloads</th><th>Strategy</th><th>Azure target</th><th>VM size (IaaS)</th><th>$/month</th></tr></thead>
+<tbody>
+<tr><td>devbox01</td><td>nginx</td><td>Rehost</td><td>Azure VM (Azure Migrate server migration)</td><td>Standard_D4s_v5 (4 vCPU / 16 GB)</td><td class="num">178.18</td></tr>
+</tbody>
+</table>
+<h2 id="wave-2">Wave 2</h2>
+<table>
+<thead><tr><th>Server</th><th>Workloads</th><th>Strategy</th><th>Azure target</th><th>VM size (IaaS)</th><th>$/month</th></tr></thead>
+<tbody>
+<tr><td>files01</td><td>–</td><td>Replatform</td><td>Azure Files + Azure File Sync</td><td>Standard_D4s_v5 (4 vCPU / 16 GB)</td><td class="num">418.92</td></tr>
+</tbody>
+</table>
+<h3>Risks / actions</h3>
+<ul>
+<li><strong>files01</strong>: Microsoft Windows Server 2012 R2 Standard 6.3.9600 is end of life: upgrade during migration or buy ESU</li>
+<li><strong>files01</strong>: Map NTFS permissions to Entra ID / AD DS identity-based access before cutover</li>
+</ul>
+<h2 id="wave-3">Wave 3</h2>
+<table>
+<thead><tr><th>Server</th><th>Workloads</th><th>Strategy</th><th>Azure target</th><th>VM size (IaaS)</th><th>$/month</th></tr></thead>
+<tbody>
+<tr class="retire"><td>jump01</td><td>–</td><td>Retire (review)</td><td>Decommission</td><td>–</td><td class="num">0.00</td></tr>
+</tbody>
+</table>
+<h2 id="wave-4">Wave 4</h2>
+<table>
+<thead><tr><th>Server</th><th>Workloads</th><th>Strategy</th><th>Azure target</th><th>VM size (IaaS)</th><th>$/month</th></tr></thead>
+<tbody>
+<tr><td>hr-app01</td><td>nginx</td><td>Rehost</td><td>Azure VM (Azure Migrate server migration)</td><td>Standard_D2s_v5 (2 vCPU / 8 GB)</td><td class="num">80.29</td></tr>
+<tr><td>pg01</td><td>postgresql</td><td>Replatform</td><td>Azure Database for PostgreSQL – Flexible Server</td><td>Standard_E2s_v5 (2 vCPU / 16 GB)</td><td class="num">175.41</td></tr>
+</tbody>
+</table>
+<h3>Risks / actions</h3>
+<ul>
+<li><strong>pg01</strong>: CentOS Linux 7 is end of life: upgrade during migration or buy ESU</li>
+</ul>
+<h2 id="wave-5">Wave 5</h2>
+<table>
+<thead><tr><th>Server</th><th>Workloads</th><th>Strategy</th><th>Azure target</th><th>VM size (IaaS)</th><th>$/month</th></tr></thead>
+<tbody>
+<tr><td>app01</td><td>java</td><td>Rehost</td><td>Azure VM (Azure Migrate server migration)</td><td>Standard_D8s_v5 (8 vCPU / 32 GB)</td><td class="num">328.55</td></tr>
+<tr><td>app02</td><td>java</td><td>Rehost</td><td>Azure VM (Azure Migrate server migration)</td><td>Standard_D8s_v5 (8 vCPU / 32 GB)</td><td class="num">328.55</td></tr>
+<tr><td>ora01</td><td>oracle</td><td>Rehost</td><td>Azure VM (constrained-vCPU E-series) or Oracle Database@Azure</td><td>Standard_E8-4s_v5 (4 vCPU / 64 GB)</td><td class="num">513.30</td></tr>
+<tr><td>sql01</td><td>sqlserver</td><td>Replatform</td><td>Azure SQL Managed Instance</td><td>Standard_E16s_v5 (16 vCPU / 128 GB)</td><td class="num">928.74</td></tr>
+<tr><td>web01</td><td>iis</td><td>Replatform</td><td>Azure App Service (Windows)</td><td>Standard_D4s_v5 (4 vCPU / 16 GB)</td><td class="num">197.89</td></tr>
+<tr><td>web02</td><td>iis</td><td>Replatform</td><td>Azure App Service (Windows)</td><td>Standard_D4s_v5 (4 vCPU / 16 GB)</td><td class="num">197.89</td></tr>
+</tbody>
+</table>
+<h3>Risks / actions</h3>
+<ul>
+<li><strong>ora01</strong>: Oracle Linux Server 7.9 is end of life: upgrade during migration or buy ESU</li>
+<li><strong>ora01</strong>: Check Oracle licensing terms for Azure (2 vCPU = 1 processor licence)</li>
+<li><strong>sql01</strong>: Run Azure Data Migration Assistant to confirm feature compatibility</li>
+<li><strong>web01</strong>: Check for GAC dependencies, COM components and local file writes before moving to PaaS</li>
+<li><strong>web02</strong>: Check for GAC dependencies, COM components and local file writes before moving to PaaS</li>
+</ul>
+</body>
+</html>

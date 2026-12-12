@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from migtool.cli import assess
+from migtool.cli import assess, main
 from migtool.inventory import Server, load_inventory
 from migtool.sizing import disk_tier, load_skus, required_vcpu, size_server
 from migtool.strategy import recommend
@@ -115,6 +115,32 @@ def test_sample_assessment(tmp_path):
     assert "Azure SQL Managed Instance" in text
     assert "Retire (review)" in text
     assert (tmp_path / "assessment.csv").read_text().count("\n") == 12  # header + 11 servers
+
+
+def test_html_report_lists_every_server(tmp_path, capsys):
+    servers = load_inventory(ROOT / "sample-data" / "inventory")
+    assert (
+        main(["assess", str(ROOT / "sample-data" / "inventory"), "--out", str(tmp_path), "--format", "html"])
+        == 0
+    )
+    assert "assessment.html" in capsys.readouterr().out
+    html = (tmp_path / "assessment.html").read_text()
+    assert html.startswith("<!DOCTYPE html>") and html.rstrip().endswith("</html>")
+    assert "<h2>Strategy mix</h2>" in html
+    assert 'id="wave-1"' in html
+    for s in servers:
+        assert f"<td>{s.short_name}</td>" in html
+    assert (tmp_path / "assessment.csv").exists()
+    assert not (tmp_path / "assessment.md").exists()
+
+
+def test_html_report_escapes_inventory_values(tmp_path):
+    from migtool.report import write_html
+
+    s = server("<script>", workloads=["java"])
+    write_html([(1, s, recommend(s), size_server(s, SKUS))], tmp_path / "r.html")
+    html = (tmp_path / "r.html").read_text()
+    assert "<script>" not in html and "&lt;script&gt;" in html
 
 
 def test_empty_inventory_is_an_error(tmp_path):

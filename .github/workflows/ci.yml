@@ -23,7 +23,9 @@ jobs:
       - name: Linux collector runs on this runner
         run: python3 discovery/collect_linux.py | python3 -m json.tool > /dev/null
       - name: Assess the sample estate
-        run: python -m migtool assess sample-data/inventory --out reports
+        run: |
+          python -m migtool assess sample-data/inventory --out reports
+          python -m migtool assess sample-data/inventory --out reports --format html
       - name: Publish report to the job summary
         run: cat reports/assessment.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7

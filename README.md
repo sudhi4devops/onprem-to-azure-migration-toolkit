@@ -8,7 +8,8 @@ Tooling and runbooks for moving a mixed Linux/Windows datacentre estate to Azure
 **discover** servers and their dependencies, **assess** each one (right-sized VM, 6R strategy, PaaS target, cost,
 risks), **plan migration waves** from the dependency graph, and **validate the cutover**.
 
-See the generated report for the sample estate: **[docs/sample-report/assessment.md](docs/sample-report/assessment.md)**.
+See the generated report for the sample estate: **[docs/sample-report/assessment.md](docs/sample-report/assessment.md)**
+(also as [HTML](docs/sample-report/assessment.html) for stakeholders).
 
 ## Workflow
 
@@ -22,7 +23,7 @@ flowchart LR
   A --> S[Right-size<br/>vCPU headroom, memory, disk tiers]
   A --> R[Strategy<br/>Rehost / Replatform / Retire]
   A --> D[Dependency graph<br/>→ migration waves]
-  S & R & D --> REP[assessment.md + .csv]
+  S & R & D --> REP[assessment.md / .html + .csv]
   REP --> M[Azure Migrate replication<br/>test migration · cutover]
   M --> V[migtool.validate<br/>DNS · ports · HTTP]
 ```
@@ -55,6 +56,7 @@ sudo python3 discovery/collect_linux.py > inventory/$(hostname).json
 
 # 2. Assess
 python -m migtool assess inventory/ --out reports/
+python -m migtool assess inventory/ --out reports/ --format html   # self-contained HTML for stakeholders
 
 # 3. After cutover
 python -m migtool.validate sample-data/cutover-checks.json
@@ -70,8 +72,8 @@ The target network is built with [azure-landing-zone-terraform](https://github.c
 
 ## Quality
 
-23 unit tests (sizing, strategy, wave planning, validation, end-to-end), ruff, PSScriptAnalyzer for the
-PowerShell collector, and CI that runs the assessment on the sample estate and publishes the report.
+25 unit tests (sizing, strategy, wave planning, validation, end-to-end), ruff, PSScriptAnalyzer for the
+PowerShell collector, and CI that runs the assessment on the sample estate and publishes the Markdown and HTML reports.
 
 > Prices in `data/azure_vm_skus.csv` are **sample** figures; refresh from the Azure Retail Prices API for your region.
 
